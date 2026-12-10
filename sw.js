@@ -14,7 +14,7 @@
 // visited once keeps serving the old app forever. The bump is the whole
 // update mechanism: changing this file's bytes is what makes the browser
 // fetch a new worker at all.
-const CACHE_NAME = "fowler-v2";
+const CACHE_NAME = "fowler-v3";
 const SHELL = [
   "./",
   "index.html",

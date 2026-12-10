@@ -32,7 +32,14 @@ tabs still works, because it is computed over the same array. Checked on one
 local origin: `vis-shell-3` survives, a planted `fowler-stale-old` is deleted,
 and `fowler-v2` installs.
 
-### A2 · DESIGN RISK (medium, unconfirmed here): a second open tab can erase the first's progress
+### A2 · DESIGN RISK (medium, unconfirmed here): a second open tab can erase the first's progress — FIXED (evening)
+
+**Fix (applied, evening):** a `storage` listener adopts the other tab's copy
+without repainting, so the card on screen keeps its place and the next
+navigation shows the adopted data. Two-tab probe, marker written by tab A then
+stale tab B saves: marker lost before, kept after. Backup suffix
+`backup-20261019-183015`. Same fix went into Filin, inven, manifest, quant and
+CS (`python`, `r`, `c`, `cuolingo`).
 
 There is no `storage` listener. Same shape as Study and Ledger, where it was
 reproduced (1 → 0) and fixed. **Suggested fix:** `Store.load()` +

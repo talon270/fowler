@@ -398,6 +398,14 @@ window.Fowler = (function () {
 
   let state = blank();
 
+  // Another tab saved: adopt its copy, so this tab's next save can't write its
+  // stale state over the other tab's reviews. No repaint, so a card on screen
+  // keeps its place; the next navigation shows the adopted data.
+  window.addEventListener("storage", function (e) {
+    if (e.key !== STORE_KEY || !e.newValue) return;
+    try { state = migrate(Object.assign(blank(), JSON.parse(e.newValue))); } catch (_) {}
+  });
+
   const Store = {
     load() {
       let raw = null;
